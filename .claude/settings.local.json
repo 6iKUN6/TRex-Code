@@ -16,7 +16,11 @@
       "Bash(pnpm build:*)",
       "Bash(chmod:*)",
       "Bash(gtimeout 3 node:*)",
-      "Bash(echo:*)"
+      "Bash(echo:*)",
+      "Bash(source:*)",
+      "Bash(scripts/start-minimax.sh:*)",
+      "Bash(__NEW_LINE_1714a952cb912d2d__ chmod +x scripts/start-minimax.sh)",
+      "Bash(__NEW_LINE_6e18a6e05eff8bcd__ chmod +x scripts/start-minimax.sh)"
     ]
   }
 }

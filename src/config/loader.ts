@@ -47,6 +47,14 @@ export function loadConfig(overrides?: Partial<AppConfig>): AppConfig {
 
   const merged = { ...defaultConfig, ...fileConfig, ...envConfig, ...overrides };
 
+  // Deep merge provider configs to avoid losing apiKey when overriding model/baseUrl
+  if (overrides?.anthropic && envConfig.anthropic) {
+    merged.anthropic = { ...envConfig.anthropic, ...overrides.anthropic };
+  }
+  if (overrides?.openai && envConfig.openai) {
+    merged.openai = { ...envConfig.openai, ...overrides.openai };
+  }
+
   const result = configSchema.safeParse(merged);
   if (!result.success) {
     throw new DevAgentError(

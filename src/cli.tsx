@@ -60,7 +60,7 @@ if (args[0] === "models") {
         console.log(`  ${model.id}${name}${owner}`);
       }
       console.log(
-        `\nUse: dev-agent -p ${providerName} -m <model-id${options.baseUrl ? ` -u ${options.baseUrl}` : ""}>`,
+        `\nUse: dev-agent -p ${providerName} -m <model-id>${options.baseUrl ? ` -u ${options.baseUrl}` : ""}`,
       );
     } catch (err) {
       console.error("Error:", err instanceof Error ? err.message : String(err));
@@ -94,9 +94,14 @@ if (args[0] === "models") {
 
   if (options.model || options.baseUrl) {
     const providerKey = providerName === "anthropic" ? "anthropic" : "openai";
+    // Get existing config to preserve apiKey and other settings
     const existing = (overrides[providerKey] as Record<string, unknown> | undefined) ?? {};
     if (options.model) existing.model = options.model;
     if (options.baseUrl) existing.baseUrl = options.baseUrl;
+    // Keep apiKey if already set in overrides
+    if (existing.apiKey) {
+      // apiKey is already there, keep it
+    }
     overrides[providerKey] = existing;
   }
 

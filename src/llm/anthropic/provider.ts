@@ -11,6 +11,7 @@ import type {
 } from "../types.js";
 import { toAnthropicTools } from "./tool-adapter.js";
 import { parseAnthropicEvent } from "./stream-parser.js";
+import { getThirdPartyModelsRegistry } from "./third-party-models.js";
 import { logger } from "../../utils/logger.js";
 
 export class AnthropicProvider implements LLMProvider {
@@ -160,10 +161,25 @@ export class AnthropicProvider implements LLMProvider {
       return models;
     } catch (err) {
       logger.error("AnthropicProvider", "Failed to list models", err);
-      // For third-party endpoints, include the configured model
+
+      // For third-party endpoints, check if we have registered models
       if (this.isThirdParty) {
+        const registry = getThirdPartyModelsRegistry();
+        const knownModels = registry.getModels(this.baseUrl);
+
+        if (knownModels && knownModels.length > 0) {
+          // Check if current model is in the list, if not add it
+          const hasCurrentModel = knownModels.some(m => m.id === this.model);
+          if (hasCurrentModel) {
+            return knownModels;
+          }
+          return [...knownModels, { id: this.model, name: this.model, ownedBy: "custom" }];
+        }
+
+        // No registered models, fall back to configured model
+        logger.warn("AnthropicProvider", "Third-party API does not support /models endpoint. Using configured model.");
         return [
-          { id: this.model, name: this.model, ownedBy: "third-party" },
+          { id: this.model, name: this.model, ownedBy: "custom" },
         ];
       }
       // Return well-known models as fallback for official API
