@@ -3,9 +3,9 @@ import * as path from "node:path";
 import * as os from "node:os";
 import { configSchema, type AppConfig } from "./schema.js";
 import { defaultConfig } from "./defaults.js";
-import { DevAgentError, ErrorCode } from "../utils/errors.js";
+import { TRexError, ErrorCode } from "../utils/errors.js";
 
-const CONFIG_DIR = path.join(os.homedir(), ".dev-agent");
+const CONFIG_DIR = path.join(os.homedir(), ".trex");
 const CONFIG_FILE = path.join(CONFIG_DIR, "config.json");
 
 export function loadConfig(overrides?: Partial<AppConfig>): AppConfig {
@@ -16,7 +16,7 @@ export function loadConfig(overrides?: Partial<AppConfig>): AppConfig {
       const raw = fs.readFileSync(CONFIG_FILE, "utf-8");
       fileConfig = JSON.parse(raw) as Record<string, unknown>;
     } catch (err) {
-      throw new DevAgentError(ErrorCode.CONFIG_INVALID, `Failed to parse ${CONFIG_FILE}`, err);
+      throw new TRexError(ErrorCode.CONFIG_INVALID, `Failed to parse ${CONFIG_FILE}`, err);
     }
   }
 
@@ -40,7 +40,7 @@ export function loadConfig(overrides?: Partial<AppConfig>): AppConfig {
     }
   }
 
-  const providerEnv = process.env["DEV_AGENT_PROVIDER"];
+  const providerEnv = process.env["TREX_PROVIDER"];
   if (providerEnv) {
     envConfig.provider = providerEnv;
   }
@@ -57,7 +57,7 @@ export function loadConfig(overrides?: Partial<AppConfig>): AppConfig {
 
   const result = configSchema.safeParse(merged);
   if (!result.success) {
-    throw new DevAgentError(
+    throw new TRexError(
       ErrorCode.CONFIG_INVALID,
       `Invalid configuration: ${result.error.message}`,
     );

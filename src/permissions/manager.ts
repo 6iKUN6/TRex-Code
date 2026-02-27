@@ -5,7 +5,7 @@ import {
   type PermissionCheckResult,
   type PermissionPrompter,
 } from "./types.js";
-import { DevAgentError, ErrorCode } from "../utils/errors.js";
+import { TRexError, ErrorCode } from "../utils/errors.js";
 import { logger } from "../utils/logger.js";
 
 export class PermissionManager {
@@ -40,7 +40,7 @@ export class PermissionManager {
     }
 
     if (!this.prompter) {
-      throw new DevAgentError(
+      throw new TRexError(
         ErrorCode.PERMISSION_DENIED,
         `No permission prompter set and tool ${request.toolName} requires HIGH permission`,
       );

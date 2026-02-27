@@ -1,11 +1,11 @@
 {
-  "name": "dev-agent",
+  "name": "trex",
   "version": "0.1.0",
-  "description": "CLI AI coding assistant with tool calling and streaming",
+  "description": "TRex - AI coding assistant for the terminal",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "dev-agent": "dist/cli.js"
+    "trex": "dist/cli.js"
   },
   "scripts": {
     "build": "tsup",

@@ -27,6 +27,7 @@ import { PermissionPrompt } from "../ui/components/PermissionPrompt.js";
 import { ToolCallDisplay } from "../ui/components/ToolCallDisplay.js";
 import { ModelSelector } from "../ui/components/ModelSelector.js";
 import { Spinner } from "../ui/components/Spinner.js";
+import { SplashScreen } from "../ui/components/SplashScreen.js";
 
 import { useAgent } from "./hooks/useAgent.js";
 import { usePermission } from "./hooks/usePermission.js";
@@ -41,6 +42,7 @@ interface AppProps {
 
 export function App({ config }: AppProps): React.ReactElement {
   const { exit } = useApp();
+  const [showSplash, setShowSplash] = useState(process.stdout.isTTY !== false);
 
   // Create stores
   const messagesStore = useMemo(() => createMessagesStore(), []);
@@ -159,7 +161,9 @@ export function App({ config }: AppProps): React.ReactElement {
   // Handle Ctrl+C
   useInput((input, key) => {
     if (key.ctrl && input === "c") {
-      if (showModelSelector) {
+      if (showSplash) {
+        setShowSplash(false);
+      } else if (showModelSelector) {
         setShowModelSelector(false);
       } else if (agentStatus !== AgentStatus.IDLE) {
         abort();
@@ -185,9 +189,31 @@ export function App({ config }: AppProps): React.ReactElement {
     ? currentConfig.anthropic.baseUrl
     : currentConfig.openai.baseUrl;
 
+  if (showSplash) {
+    return (
+      <ErrorBoundary>
+        <SplashScreen onDone={() => setShowSplash(false)} />
+      </ErrorBoundary>
+    );
+  }
+
   return (
     <ErrorBoundary>
       <Box flexDirection="column" minHeight={10}>
+        {/* Welcome branding when no messages */}
+        {messages.length === 0 && (
+          <Box flexDirection="column" paddingLeft={2} paddingTop={1} paddingBottom={1}>
+            <Text color="cyan" bold>{" _____ ____           "}</Text>
+            <Text color="cyan" bold>{"|_   _|  _ \\ _____  __"}</Text>
+            <Text color="cyan" bold>{"  | | | |_) / _ \\ \\/ /"}</Text>
+            <Text color="cyan" bold>{"  | | |  _ <  __/>  < "}</Text>
+            <Text color="cyan" bold>{"  |_| |_| \\_\\___/_/\\_\\"}</Text>
+            <Text dimColor> v0.1.0</Text>
+            <Text dimColor>{" "}</Text>
+            <Text color="green">{"  Welcome! Type a message to get started."}</Text>
+          </Box>
+        )}
+
         {/* Messages */}
         <MessageList messages={messages} />
 

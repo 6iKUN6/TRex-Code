@@ -60,7 +60,7 @@ if (args[0] === "models") {
         console.log(`  ${model.id}${name}${owner}`);
       }
       console.log(
-        `\nUse: dev-agent -p ${providerName} -m <model-id>${options.baseUrl ? ` -u ${options.baseUrl}` : ""}`,
+        `\nUse: trex -p ${providerName} -m <model-id>${options.baseUrl ? ` -u ${options.baseUrl}` : ""}`,
       );
     } catch (err) {
       console.error("Error:", err instanceof Error ? err.message : String(err));
@@ -72,7 +72,7 @@ if (args[0] === "models") {
   const program = new Command();
 
   program
-    .name("dev-agent")
+    .name("trex")
     .description("AI coding assistant for the terminal")
     .version("0.1.0")
     .option("-p, --provider <provider>", "LLM provider (anthropic or openai)")
@@ -116,7 +116,7 @@ if (args[0] === "models") {
       logger.enable();
     }
 
-    logger.info("CLI", "Starting dev-agent", {
+    logger.info("CLI", "Starting trex", {
       provider: config.provider,
       model:
         config.provider === "anthropic"

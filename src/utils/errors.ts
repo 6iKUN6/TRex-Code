@@ -18,33 +18,33 @@ export enum ErrorCode {
   COMMAND_FAILED = "COMMAND_FAILED",
 }
 
-export class DevAgentError extends Error {
+export class TRexError extends Error {
   constructor(
     public readonly code: ErrorCode,
     message: string,
     public readonly cause?: unknown,
   ) {
     super(message);
-    this.name = "DevAgentError";
+    this.name = "TRexError";
   }
 
-  static config(message: string, cause?: unknown): DevAgentError {
-    return new DevAgentError(ErrorCode.CONFIG_INVALID, message, cause);
+  static config(message: string, cause?: unknown): TRexError {
+    return new TRexError(ErrorCode.CONFIG_INVALID, message, cause);
   }
 
-  static provider(message: string, cause?: unknown): DevAgentError {
-    return new DevAgentError(ErrorCode.PROVIDER_ERROR, message, cause);
+  static provider(message: string, cause?: unknown): TRexError {
+    return new TRexError(ErrorCode.PROVIDER_ERROR, message, cause);
   }
 
-  static tool(message: string, cause?: unknown): DevAgentError {
-    return new DevAgentError(ErrorCode.TOOL_EXECUTION_ERROR, message, cause);
+  static tool(message: string, cause?: unknown): TRexError {
+    return new TRexError(ErrorCode.TOOL_EXECUTION_ERROR, message, cause);
   }
 
-  static permission(message: string): DevAgentError {
-    return new DevAgentError(ErrorCode.PERMISSION_DENIED, message);
+  static permission(message: string): TRexError {
+    return new TRexError(ErrorCode.PERMISSION_DENIED, message);
   }
 
-  static fileNotFound(path: string): DevAgentError {
-    return new DevAgentError(ErrorCode.FILE_NOT_FOUND, `File not found: ${path}`);
+  static fileNotFound(path: string): TRexError {
+    return new TRexError(ErrorCode.FILE_NOT_FOUND, `File not found: ${path}`);
   }
 }

@@ -16,7 +16,7 @@ if [ -z "$ANTHROPIC_API_KEY" ]; then
 fi
 
 # Show config
-echo "🚀 Starting dev-agent with MiniMax..."
+echo "🚀 Starting TRex with MiniMax..."
 echo ""
 echo "   Provider: Anthropic (MiniMax compatible)"
 echo "   Base URL: https://api.minimaxi.com/anthropic"
@@ -28,7 +28,7 @@ echo ""
 echo "─────────────────────────────────────────"
 echo ""
 
-# Start dev-agent with MiniMax configuration
+# Start TRex with MiniMax configuration
 exec node dist/cli.js \
     -p anthropic \
     -u https://api.minimaxi.com/anthropic \

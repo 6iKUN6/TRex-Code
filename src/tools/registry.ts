@@ -1,6 +1,6 @@
 import type { ToolDefinition, ToolResult, ToolContext } from "./types.js";
 import { zodToJsonSchema } from "./schema.js";
-import { DevAgentError, ErrorCode } from "../utils/errors.js";
+import { TRexError, ErrorCode } from "../utils/errors.js";
 import { logger } from "../utils/logger.js";
 
 export interface ToolJsonSchema {
@@ -27,7 +27,7 @@ export class ToolRegistry {
   getOrThrow(name: string): ToolDefinition {
     const tool = this.tools.get(name);
     if (!tool) {
-      throw new DevAgentError(ErrorCode.TOOL_NOT_FOUND, `Tool not found: ${name}`);
+      throw new TRexError(ErrorCode.TOOL_NOT_FOUND, `Tool not found: ${name}`);
     }
     return tool;
   }
@@ -57,7 +57,7 @@ export class ToolRegistry {
 
     const parsed = tool.inputSchema.safeParse(input);
     if (!parsed.success) {
-      throw new DevAgentError(
+      throw new TRexError(
         ErrorCode.TOOL_VALIDATION_ERROR,
         `Invalid input for tool ${name}: ${parsed.error.message}`,
       );
@@ -66,8 +66,8 @@ export class ToolRegistry {
     try {
       return await tool.execute(parsed.data, context);
     } catch (err) {
-      if (err instanceof DevAgentError) throw err;
-      throw new DevAgentError(
+      if (err instanceof TRexError) throw err;
+      throw new TRexError(
         ErrorCode.TOOL_EXECUTION_ERROR,
         `Tool ${name} failed: ${err instanceof Error ? err.message : String(err)}`,
         err,

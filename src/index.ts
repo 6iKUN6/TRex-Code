@@ -27,4 +27,4 @@ export { editFileTool } from "./tools/built-in/edit-file.js";
 export { bashTool } from "./tools/built-in/bash.js";
 
 // Errors
-export { DevAgentError, ErrorCode } from "./utils/errors.js";
+export { TRexError, ErrorCode } from "./utils/errors.js";

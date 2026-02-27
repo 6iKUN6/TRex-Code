@@ -4,9 +4,9 @@ import * as os from "node:os";
 import * as crypto from "node:crypto";
 import type { LLMMessage } from "../llm/types.js";
 import type { SessionFile } from "./types.js";
-import { DevAgentError, ErrorCode } from "../utils/errors.js";
+import { TRexError, ErrorCode } from "../utils/errors.js";
 
-const DEFAULT_SESSION_DIR = path.join(os.homedir(), ".dev-agent", "history");
+const DEFAULT_SESSION_DIR = path.join(os.homedir(), ".trex", "history");
 
 function ensureDir(dir: string): void {
   if (!fs.existsSync(dir)) {
@@ -61,14 +61,14 @@ export function loadSession(sessionId: string, sessionDir?: string): SessionFile
   const filePath = path.join(dir, `${sessionId}.json`);
 
   if (!fs.existsSync(filePath)) {
-    throw new DevAgentError(ErrorCode.SESSION_NOT_FOUND, `Session not found: ${sessionId}`);
+    throw new TRexError(ErrorCode.SESSION_NOT_FOUND, `Session not found: ${sessionId}`);
   }
 
   try {
     const raw = fs.readFileSync(filePath, "utf-8");
     return JSON.parse(raw) as SessionFile;
   } catch (err) {
-    throw new DevAgentError(ErrorCode.SESSION_CORRUPT, `Failed to load session: ${sessionId}`, err);
+    throw new TRexError(ErrorCode.SESSION_CORRUPT, `Failed to load session: ${sessionId}`, err);
   }
 }
 

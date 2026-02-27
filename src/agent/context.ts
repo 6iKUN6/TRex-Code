@@ -27,7 +27,7 @@ export function collectContext(cwd: string): AgentContext {
 
 export function buildSystemPrompt(ctx: AgentContext): string {
   const parts: string[] = [
-    "You are DevAgent, an AI coding assistant running in a terminal.",
+    "You are TRex, an AI coding assistant running in a terminal.",
     "You help users with software engineering tasks by reading files, editing code, running commands, and searching codebases.",
     "",
     "## Environment",

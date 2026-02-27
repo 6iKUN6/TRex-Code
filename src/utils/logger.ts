@@ -2,8 +2,8 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import * as os from "node:os";
 
-const LOG_DIR = path.join(os.homedir(), ".dev-agent", "logs");
-const LOG_FILE = path.join(LOG_DIR, `dev-agent-${process.pid}.log`);
+const LOG_DIR = path.join(os.homedir(), ".trex", "logs");
+const LOG_FILE = path.join(LOG_DIR, `trex-${process.pid}.log`);
 
 let logStream: fs.WriteStream | null = null;
 let enabled = false;

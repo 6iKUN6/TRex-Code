@@ -4,7 +4,7 @@ import type { PermissionManager } from "../permissions/manager.js";
 import type { PermissionRequest } from "../permissions/types.js";
 import { AgentStatus, type AgentEvent, type AgentEventHandler, type AgentOptions } from "./types.js";
 import { logger } from "../utils/logger.js";
-import { DevAgentError, ErrorCode } from "../utils/errors.js";
+import { TRexError, ErrorCode } from "../utils/errors.js";
 
 const MAX_TURNS_DEFAULT = 20;
 
@@ -65,7 +65,7 @@ export class AgentLoop {
 
     for (let turn = 0; turn < maxTurns; turn++) {
       if (options.abortSignal?.aborted) {
-        throw new DevAgentError(ErrorCode.AGENT_ABORTED, "Agent aborted");
+        throw new TRexError(ErrorCode.AGENT_ABORTED, "Agent aborted");
       }
 
       this.setStatus(AgentStatus.STREAMING);
@@ -84,7 +84,7 @@ export class AgentLoop {
           tools: toolSchemas.length > 0 ? toolSchemas : undefined,
         })) {
           if (options.abortSignal?.aborted) {
-            throw new DevAgentError(ErrorCode.AGENT_ABORTED, "Agent aborted");
+            throw new TRexError(ErrorCode.AGENT_ABORTED, "Agent aborted");
           }
 
           this.handleStreamEvent(event, assistantContent, currentText, toolCalls);
@@ -112,7 +112,7 @@ export class AgentLoop {
           }
         }
       } catch (err) {
-        if (err instanceof DevAgentError && err.code === ErrorCode.AGENT_ABORTED) {
+        if (err instanceof TRexError && err.code === ErrorCode.AGENT_ABORTED) {
           this.setStatus(AgentStatus.IDLE);
           throw err;
         }
@@ -130,7 +130,7 @@ export class AgentLoop {
         if (block.type !== "tool_use") continue;
 
         if (options.abortSignal?.aborted) {
-          throw new DevAgentError(ErrorCode.AGENT_ABORTED, "Agent aborted");
+          throw new TRexError(ErrorCode.AGENT_ABORTED, "Agent aborted");
         }
 
         this.setStatus(AgentStatus.TOOL_CALLING);

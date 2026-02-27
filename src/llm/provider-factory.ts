@@ -2,7 +2,7 @@ import type { LLMProvider } from "./types.js";
 import type { AppConfig } from "../config/schema.js";
 import { AnthropicProvider } from "./anthropic/provider.js";
 import { OpenAIProvider } from "./openai/provider.js";
-import { DevAgentError, ErrorCode } from "../utils/errors.js";
+import { TRexError, ErrorCode } from "../utils/errors.js";
 
 export function createProvider(config: AppConfig): LLMProvider {
   switch (config.provider) {
@@ -23,7 +23,7 @@ export function createProvider(config: AppConfig): LLMProvider {
       });
 
     default:
-      throw new DevAgentError(
+      throw new TRexError(
         ErrorCode.CONFIG_INVALID,
         `Unknown provider: ${config.provider as string}`,
       );
